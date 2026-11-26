@@ -1,0 +1,25 @@
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Virtual environment
+.venv/
+venv/
+
+# Secrets and environment
+.env
+
+# Generated parser files
+parser.c
+parser.exe
+parser.output
+parser.gv
+parser.svg
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor settings
+.vscode/

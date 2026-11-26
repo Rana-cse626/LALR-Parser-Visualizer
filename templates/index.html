@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LALR Parser Visualizer</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="container">
+    <header>
+      <div class="tag">COMPILER DESIGN PROJECT</div>
+      <h1>LALR Parser Visualizer</h1>
+      <p>Explore Bison-generated states, grammar rules, parser traces and the automaton graph.</p>
+    </header>
+
+    <section class="panel">
+      <h2>Test an expression</h2>
+      <p class="muted">Demo grammar supports integers, +, -, *, /, parentheses and unary minus.</p>
+      <form action="/analyze" method="post">
+        <label for="expression">Input string</label>
+        <input id="expression" name="expression" value="{{ expression or '2 + 3 * (4 - 1)' }}" required>
+        <button type="submit">Generate & Parse</button>
+      </form>
+      {% if error %}<div class="error">{{ error }}</div>{% endif %}
+    </section>
+
+    {% if parse_result %}
+    <section class="panel">
+      <h2>Parsing result</h2>
+      <div class="result {{ 'good' if parse_result == 'Accepted' else 'bad' }}">{{ parse_result }}</div>
+      {% if bison_error %}<pre>{{ bison_error }}</pre>{% endif %}
+      {% if compile_error %}<pre>{{ compile_error }}</pre>{% endif %}
+    </section>
+
+    <section class="panel">
+      <h2>Automaton graph</h2>
+      {% if svg %}
+        <div class="graph">{{ svg|safe }}</div>
+      {% else %}
+        <p class="muted">Graphviz 'dot' was not found. Install Graphviz and add its bin folder to PATH to render the graph.</p>
+        <pre>{{ dot }}</pre>
+      {% endif %}
+    </section>
+
+    <section class="panel">
+      <h2>Parser execution trace</h2>
+      <p class="muted">Trace comes from Bison's debug mode. It shows parser operations, state stack and tokens.</p>
+      <pre>{{ trace }}</pre>
+    </section>
+
+    <section class="panel">
+      <h2>LALR State Report (parser.output)</h2>
+      <pre>{{ report }}</pre>
+    </section>
+    {% endif %}
+    <footer>Built with Python · Flask · GNU Bison · GCC · Graphviz</footer>
+  </main>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

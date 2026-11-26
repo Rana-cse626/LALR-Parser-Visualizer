@@ -1,0 +1,24 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: system-ui, Segoe UI, Arial, sans-serif;
+  background: #0b1220; color: #e7edf7;
+}
+.container { max-width: 1100px; margin: auto; padding: 28px 18px 60px; }
+header { padding: 20px 0 28px; }
+.tag { color: #8fb9ff; letter-spacing: .15em; font-size: .75rem; font-weight: 700; }
+h1 { margin: 8px 0; font-size: clamp(2rem, 5vw, 3.2rem); }
+header p, .muted { color: #a7b4c8; }
+.panel { background: #131e30; border: 1px solid #27364e; border-radius: 16px; padding: 20px; margin: 18px 0; }
+h2 { margin-top: 0; }
+label { display: block; margin: 10px 0 8px; }
+input { width: 100%; background: #0b1423; color: white; border: 1px solid #34445e; border-radius: 9px; padding: 12px; font-size: 1rem; }
+button { margin-top: 12px; background: #3b82f6; border: 0; border-radius: 9px; color: white; padding: 12px 18px; font-weight: 700; cursor: pointer; }
+button:hover { background: #2563eb; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 620px; overflow: auto; padding: 15px; background: #080e18; border: 1px solid #253248; border-radius: 10px; color: #d1def2; }
+.result { padding: 12px; border-radius: 10px; font-weight: 800; }
+.good { background: #123b2c; color: #80e4b4; }
+.bad { background: #4a2025; color: #ff9da6; }
+.error { color: #ff9da6; margin-top: 12px; }
+.graph { overflow: auto; background: white; border-radius: 10px; padding: 12px; }
+.graph svg { max-width: 100%; height: auto; }
+footer { text-align: center; color: #7788a2; margin-top: 30px; font-size: .9rem; }
